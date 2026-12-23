@@ -29,12 +29,40 @@ const warnaTema = {
 // =========================================================================
 // Ganti "nama" sesukamu. "folder" harus sama persis dengan nama folder di GitHub.
 const album = [
-  { nama: "Pra Official", folder: "pra-official", jumlah: 10, ikon: "👦 👧" },
-  { nama: "Official Date", folder: "official-date", jumlah: 10, ikon: "💞" },
-  { nama: "Eat", folder: "eat", jumlah: 10, ikon: "🍜" },
-  { nama: "Photobooth", folder: "photobooth", jumlah: 10, ikon: "📸" },
-  { nama: "Random", folder: "random", jumlah: 10, ikon: "🎀" },
-  { nama: "Celebration", folder: "celebration", jumlah: 10, ikon: "🎉" }
+     {
+     nama: "Pra Official",
+     folder: "pra-official",
+     jumlah: 10,
+     ikon: "👦 👧",
+     ekstensi: "jpeg"
+   },
+  { nama: "Official Date", 
+    folder: "official-date", 
+    jumlah: 10, 
+    ikon: "💞", 
+    ekstensi: "jpeg"
+  },
+  { nama: "Eat", 
+    folder: "eat", 
+    jumlah: 10, 
+    ikon: "🍜",  
+    ekstensi: "jpeg"
+  },
+  { nama: "Photobooth", 
+    folder: "photobooth", 
+    jumlah: 10, 
+    ikon: "📸", 
+    ekstensi: "jpeg"},
+  { nama: "Random", 
+    folder: "random", 
+    jumlah: 10, 
+    ikon: "🎀", 
+    ekstensi: "jpeg"},
+  { nama: "Celebration", 
+    folder: "celebration", 
+    jumlah: 10, 
+    ikon: "🎉", 
+    ekstensi: "jpeg" }
 ];
 
 const momen = [
@@ -46,47 +74,48 @@ const momen = [
 
 // "benar" = urutan jawaban yang benar, dihitung dari 0
 const soal = [
-  { tanya: "Kapan kita jadian?", pilihan: ["13 April 2025", "13 Mei 2025", "3 April 2025"], benar: 0 },
+  { tanya: "Kapan pertama kali kita ketemu?", pilihan: ["Indomaret Keboan", "Parkiran UNAIR", "Jalanan Ketintang"], benar: 0 },
   { tanya: "Siapa yang paling sering kangen?", pilihan: ["Kamu", "Aku", "Dua-duanya"], benar: 2 },
-  { tanya: "Siapa yang paling aku sayang?", pilihan: ["Bebeeyy", "Kasur", "Mie instan"], benar: 0 }
+  { tanya: "Apa nama panggilan yang paling sayang suka?", pilihan: ["Bebeeyy", "Sayang", "Adekk"], benar: 2 }
 ];
 
-const pesanTerakhir = "Makasih sudah baca sampai sini. Hadiah terbaikku itu kamu. Selamat ulang tahun, Bebeeyy 🤍";
+const pesanTerakhir = "Makasih sudah baca sampai dislide ini. Hadiah terbaikku itu kamu, dan hadiah terbaik kamu itu aku. AHAHAHAHAA. Selamat ulang tahun, sayangg cintakuu 🤍";
 
 const ceritaWeb = [
-  "Awalnya aku cuma pengen kasih kejutan yang beda buat ulang tahunmu.",
-  "Masalahnya, aku belum pernah ngoding website sama sekali. Jadi aku belajar pelan-pelan, sambil tanya-tanya ke AI.",
-  "Sempat bingung bikin folder, halamannya putih terus, tombolnya juga pernah hilang. Tapi aku lanjut, soalnya ini buat kamu.",
-  "Kata sandinya tanggal jadian kita. Hujan bunganya terinspirasi dari buket warna-warni.",
-  "Mungkin belum sempurna, tapi semuanya kubuat sambil mikirin kamu. 🤍"
+  "Jadi awal mula web ini terbentuk itu karena janjiku sendiri dari satu tahun yang lalu, yg dimana aku bilang ke diriku sendiri kalo misal aku udah lumayan punya bekal untuk bikin website, aku juga akan bikinin website buat bebeeyy sendiri. Terus, keinginan mewujudkan janji tsb makin kuat lagi waktu bebeeyy cerita, kalo farah dibikin web sama cowoknya.",
+  "Jujur, aku iri dan egoku kena banget saat itu sampee jadi ambisi. Tpi masalah utamanya, aku belum pernah ngoding website sama sekali. Jadi aku belajar sendiri pelan-pelan secara otodidak dari akhir bulan November itu diam-diam biar bebeeyy gatau kalo aku mau bikin ini, hehehehe. Fyi ini kali pertama aku bikin website sendiri, yaa meskipun sambil tanya-tanya ke AI, tpi aku faham seluruh alur dibaliknya mulai dari tampilan, tata letak dan warnanya.",
+  "Cerita dikit yaa, awalnya tuh di 2 minggu pertama sempat bingung gimana cara bikin folder biar connect satu sama lain. Banyak bgt kendala waktu awal aku nyobanya, mulai dari halamannya yang putih terus dan gaada tulisannya lah, tombolnya gabisa dipencet lah, bahkan sampee pernah hilang juga. Meski susah, pusing tpi aku tetep lanjut coba, soalnya aku pengen penuhin janjiku dan buat kasih kamu hadiah yang beda dari temen-temen kamu lainnya.(hrsny sh kl mrka tw km dpt web gni psti udh keluar tuh kalimat 'when yah...' nya)",
+  "Untuk filosofi Kata sandinya aku buat tanggal jadian kita biar kita inget terus dan gaboleh lupa sama tgl ini. Hujan bunganya terinspirasi dari buket thumbelina, yang mungkin ditahun ini aku belum bisa ngasih secara fisiknya didepan kamu, but aku pengen banget kasih bunga itu buat bebeeyy secepat mungkin. lalu backsound ini juga sebenernya pengen pake lagu hannah montana, tpi aku mikir jangka panjangnya soalnya kalo aku masukin lagu itu kesini pasti nanti akan kena pelanggaran hak cipta, jadi aku searching 2-3 hari an buat backsound doang. hehehehe",
+  "Mungkin hasil website ini belum sesuai dengan apa yang kamu harapkan, mulai dari animasinya, tata letaknya, pilihan warna websitenya, dan masih banyak lagi kurangnya dari website ini. tapi dari langkah awalku ini semoga kamu bisa merasa sedikit puas dan suka dengan hasil yang aku usahakan yang terbaik ini. I LOVE YOU, MWAAHHH🤍🤍🤍"
+
 ];
 
 // Format: ["Judul", "Isi catatan"] (boleh diubah atau ditambah)
 const catatanKecil = [
-  ["Laughter", "Aku suka cara kamu ketawa."],
-  ["Rest", "Kalau capek, istirahat ya. Aku temenin."],
-  ["Patience", "Makasih sudah sabar sama aku."],
-  ["Pretty", "Kamu cantik, bahkan pas lagi ngambek."],
-  ["Proud", "Aku bangga sama kamu."],
-  ["Wish", "Semoga tahun ini banyak hal baik buat kamu."],
-  ["Home", "Di dekat kamu rasanya kayak pulang."],
-  ["Smile", "Senyum kamu bisa benerin hariku."],
-  ["Stay", "Tetap di sini bareng aku, yaa."],
-  ["Dream", "Kejar mimpimu, aku dukung dari sini."],
-  ["Health", "Jaga kesehatan, jangan lupa makan."],
-  ["Favorite", "Kamu orang favoritku."],
-  ["Miss", "Baru ketemu pun aku udah kangen lagi."],
-  ["Thanks", "Makasih sudah mau dengerin ceritaku."],
-  ["Hug", "Kalau harimu berat, sini peluk dulu."],
-  ["Together", "Pelan-pelan aja, kita tumbuh bareng."],
-  ["Brave", "Kamu lebih kuat dari yang kamu kira."],
-  ["Happy", "Semoga kamu sering ketawa tanpa beban."],
-  ["Food", "Nanti kita cari makanan enak lagi, yaa."],
-  ["Memory", "Cerita receh sama kamu pun berkesan."],
-  ["Prayer", "Namamu selalu ada di doaku."],
-  ["Sorry", "Maaf kalau aku kadang nyebelin."],
-  ["Always", "Susah senang, aku mau nemenin kamu."],
-  ["Love", "I love you, hari ini dan seterusnya."]
+  ["Laughter", "Aku suka liat kamu ketawa bahagia."],
+  ["Rest", "Kalau capek, istirahat aja dulu yaa sayang. Jangan nyerah dulu, aku temenin."],
+  ["Patience", "Makaciw yaww sudah sabar sama aku."],
+  ["Pretty", "Kamu cantik, meskipun pas lagi ngambek dan gapake make up sekalipun."],
+  ["Proud", "Aku bangga sama kamu bisa bertahan sampai titik ini."],
+  ["Wish", "Semoga tahun ini banyak hal baik mengiringi langkah kamu."],
+  ["Home", "Dekat kamu, rasanya kayak 'pulang' ke 'rumah' sendiri."],
+  ["Smile", "Senyum bebeeyy bisa bikin mood hariku 100000%."],
+  ["Stay", "Tetap bareng sama aku, yaa sayangg."],
+  ["Dream", "Kejar mimpimu, aku dukung disini, 'disamping'"],
+  ["Health", "Jaga kesehatan, dan jaga diri baik-baik dimanapun kamu berada, jangan sampee telat makan."],
+  ["Favorite", "You're my fav person ever."],
+  ["Miss", "Baru ketemu pun pas anterin kamu balik aku udah kangen lagi, JIRSS LACH"],
+  ["Thanks", "Makasih udah mau dengerin cerita-cerita dan keluh kesahku selama 2 tahun ini(dr sblm ofc, hehe)."],
+  ["Hug", "Kalau harimu berat, cini peyuk mass dulu."],
+  ["Together", "Pelan-pelan aja gapapaa, kita ga lagi lomba kok, kita kejar dan kita tumbuh bareng-bareng."],
+  ["Brave", "Kamu lebih kuat dari yang kamu kira. Terimakasih sudah jadi kuat"],
+  ["Happy", "Semoga kamu selalu dikelilingi rasa bahagia meski dikondisi terberat dalam hidup kamu (ad ak kk, hehehe)."],
+  ["Food", "Nanti kita hunting makanan yang enak lagi, yaa."],
+  ["Memory", "Banyak bgt cerita-cerita receh yang udah kita tumpahkan bebeeyy, kalo ditulis bisa jadi buku tuh(xixixi)."],
+  ["Prayer", "Namamu selalu ada dalam doaku."],
+  ["Sorry", "Maaff yaa sayangg kalo aku sering nyebelin, dan bikin bebeeyy uring-uringan hehehehe..."],
+  ["Always", "Susah maupun mudah, sedih maupun seneng aku mau jadi orang yg selalu ada disisi kamu."],
+  ["Love", "I LOVE YOU, hari ini dan seterusnya."]
 ];
 
 // Pengaturan musik MP3 lokal
@@ -350,7 +379,7 @@ function bukaFolder(a) {
   for (let n = 1; n <= a.jumlah; n++) {
     const kartu = buat("button", "", kisi, "polaroid");
     const gambar = buat("img", "", kartu);
-    const alamat = "foto/" + a.folder + "/" + n + ".jpg";
+    const alamat = "foto/" + a.folder + "/" + n + ".jpeg";
     gambar.alt = a.nama + " " + n;
     gambar.onerror = function () {
       const kosong = document.createElement("div");
@@ -1202,7 +1231,7 @@ gambarPosisiTile();
 
 // Sisipkan halaman Mini Notes tepat sebelum halaman terakhir
 const posisi = halaman.length - 1;
-buat("button", "Lanjut ✨", halamanToples).onclick = function () {
+buat("button", "Lanjut", halamanToples).onclick = function () {
   bukaHalaman(posisi + 1);
   taburBunga();
 };
