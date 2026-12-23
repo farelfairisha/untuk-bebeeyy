@@ -134,8 +134,8 @@
       }
     }
 
-    function hujanBunga() {
-      for (let i = 0; i < 350; i++) {
+        function hujanBunga() {
+      for (let i = 0; i < 200; i++) {
         const bunga = buatBunga(i);
         bunga.style.left = Math.random() * 100 + "vw";
         bunga.style.top = "-80px";
@@ -144,7 +144,7 @@
             { transform: "translateY(0) rotate(0deg)" },
             { transform: "translateY(" + (window.innerHeight + 200) + "px) rotate(360deg)" }
           ],
-          { duration: 2500 + Math.random() * 1500, delay: Math.random() * 6000, fill: "both" }
+          { duration: 2500 + Math.random() * 1500, delay: Math.random() * 2000, fill: "both" }
         ).onfinish = function () { bunga.remove(); };
       }
     }
