@@ -1149,3 +1149,44 @@ window.cekKunci = function () {
   cekKunciLama();
   if (kejutan.style.display === "flex") musikLatar.play();
 };
+
+// ====== TAMPILAN MANIS: PINK + SAGE (ubah warna di sini) ======
+const hurufManis = document.createElement("link");
+hurufManis.rel = "stylesheet";
+hurufManis.href = "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap";
+document.head.appendChild(hurufManis);
+
+const gayaManis = document.createElement("style");
+gayaManis.textContent = `
+  :root { --sage-tua: #6f8f74; --sage-gelap: #4f6b55; --sage-muda: #dbe8d8; --pink-tua: #cf6f91; }
+  body, #kejutan {
+    background: radial-gradient(rgba(255,255,255,0.8) 3px, transparent 4px) 0 0 / 34px 34px,
+      linear-gradient(180deg, #fde8ee 0%, #fff8f2 50%, #e4efe1 100%);
+  }
+  body::before, body::after { position: fixed; z-index: -1; font-size: 3rem; pointer-events: none; }
+  body::before { content: "🌷🌿"; top: 14px; left: 10px; }
+  body::after { content: "🌿🌸"; bottom: 14px; right: 10px; }
+  h1, h2, h3, .mn-bagian .mn-judul { font-family: "Dancing Script", cursive; color: #b95f80; }
+  .halaman .bagian { position: relative; margin-top: 22px; padding: 26px 16px 18px; box-sizing: border-box; border: 2px dashed #e9a8be; border-radius: 26px; background: rgba(255,255,255,0.82); box-shadow: 0 0 0 7px rgba(219,232,216,0.75), 0 12px 26px rgba(111,143,116,0.18); }
+  .halaman .bagian::before { content: attr(data-hias); position: absolute; top: -22px; left: 0; right: 0; font-size: 1.7rem; }
+  #surat { border: 2px dashed #e9a8be; border-radius: 22px; box-shadow: 0 0 0 7px rgba(219,232,216,0.75); }
+
+  /* Kue: pink semua */
+  .atas { background: #f7b8cb; }
+  .tengah { background: #ee98b3; }
+  .bawah { background: #dd7a9b; }
+  .lilin span { background: repeating-linear-gradient(45deg, #fff 0 6px, #dd7a9b 6px 10px); }
+
+  /* Amplop halaman terakhir: cokelat vintage */
+  .bagian #amplopCerita, .bagian #amplopCerita:hover { background: #a97c55; }
+  #amplopCerita::before { background: #8d6241; }
+  #amplopCerita::after { background: #7d3b35; box-shadow: inset 0 0 0 5px #96504a; }
+  .kertas { background: #efdfc4; border-color: #a97c55; color: #4f321d; }
+`;
+document.head.appendChild(gayaManis);
+
+// Hiasan di atas kartu tiap halaman
+const hiasan = ["📸🎀", "🌷🌿", "💘✨", "🫙🌸", "🎂💐"];
+kejutan.querySelectorAll(".halaman .bagian").forEach(function (kartu, i) {
+  kartu.dataset.hias = hiasan[i % hiasan.length];
+});
