@@ -12,20 +12,38 @@
     button { border: none; background: #d6457a; color: white; cursor: pointer; }
 
     /* Layar kejutan */
-    #kejutan { position: fixed; inset: 0; display: none; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(#fff0f5, #ffc2d6); padding: 0 24px; box-sizing: border-box; }
+    #kejutan { position: fixed; inset: 0; display: none; flex-direction: column; justify-content: safe center; align-items: center; overflow-y: auto; background: linear-gradient(#fff0f5, #ffc2d6); padding: 40px 24px; box-sizing: border-box; }
 
     /* Kue */
-    #kue { display: flex; flex-direction: column; align-items: center; transform: scale(0); transition: transform 0.8s cubic-bezier(.3,1.6,.5,1); }
-    .tingkat { height: 60px; border-radius: 16px 16px 6px 6px; border-top: 16px solid #fff8f0; box-shadow: 0 8px 14px rgba(122,59,82,0.2); }
-    .atas { width: 130px; background: #ff9ebb; }
-    .tengah { width: 200px; background: #f27aa2; }
-    .bawah { width: 270px; background: #d6457a; }
+    #kue { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; transform: scale(0); transition: transform 0.8s cubic-bezier(.3,1.6,.5,1); }
+    .tingkat { height: 40px; border-radius: 16px 16px 6px 6px; border-top: 14px solid #fff8f0; box-shadow: 0 8px 14px rgba(122,59,82,0.2); }
+    .atas { width: 120px; background: #ff9ebb; }
+    .tengah { width: 180px; background: #f27aa2; }
+    .bawah { width: 240px; background: #d6457a; }
 
     /* Lilin */
     .lilin { display: flex; gap: 24px; margin-bottom: -2px; }
-    .lilin span { position: relative; width: 10px; height: 46px; border-radius: 4px; background: repeating-linear-gradient(45deg, #fff 0 6px, #d6457a 6px 10px); }
+    .lilin span { position: relative; width: 10px; height: 40px; border-radius: 4px; background: repeating-linear-gradient(45deg, #fff 0 6px, #d6457a 6px 10px); }
     .lilin span::before { content: ""; position: absolute; left: -2px; top: -22px; width: 14px; height: 20px; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; background: #ffb52e; box-shadow: 0 0 16px 5px #ffe08a; animation: api 0.5s infinite alternate; }
     @keyframes api { to { transform: scale(0.85) rotate(4deg); } }
+
+    /* Amplop */
+    .catatan { font-style: italic; font-size: 0.9rem; }
+    #amplop { position: relative; width: 280px; height: 180px; flex-shrink: 0; margin: 20px 0 30px; background: #f7b6cb; border-radius: 10px; box-shadow: 0 10px 24px rgba(122,59,82,0.25); }
+    .depan { position: absolute; inset: 0; background: #fbd0de; border-radius: 10px; clip-path: polygon(0 100%, 50% 40%, 100% 100%); }
+    .tutup { position: absolute; top: 0; left: 0; width: 100%; height: 105px; background: #ee94b1; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform 0.7s; }
+    #segel { position: absolute; left: 50%; top: 105px; width: 64px; height: 64px; padding: 0; background: none; transform: translate(-50%, -50%); animation: denyut 1s infinite alternate; }
+    #segel svg { width: 100%; height: 100%; fill: #e83e7a; stroke: white; stroke-width: 1.5; }
+    @keyframes denyut { to { transform: translate(-50%, -50%) scale(1.15); } }
+    #amplop.terbuka .tutup { transform: rotateX(180deg); }
+    #amplop.terbuka #segel { display: none; }
+
+    /* Surat */
+    #surat { display: none; max-width: 380px; margin: 20px 0; padding: 16px 24px; background: #fffdf8; border-radius: 12px; box-shadow: 0 10px 24px rgba(122,59,82,0.2); line-height: 1.7; animation: muncul 0.9s ease-out; }
+    @keyframes muncul { from { opacity: 0; transform: translateY(50px) scale(0.8); } }
+
+    /* Pemutar lagu */
+    #lagu { width: 280px; height: 200px; flex-shrink: 0; border: none; border-radius: 16px; }
 
     /* Bunga */
     .bunga { position: fixed; left: 50%; top: 50%; z-index: 2; pointer-events: none; }
@@ -45,33 +63,38 @@
       <div class="tingkat tengah"></div>
       <div class="tingkat bawah"></div>
     </div>
-    <h2>Happy Birthday, Bebeeyy! 💐</h2>
-    <p id="hari"></p>
-    <button onclick="aturMusik()">🎵 Putar / Stop Musik</button>
-  </div>
+    <h2>Happy Birthday, Bebeeyy! 💐💐💐</h2>
 
-  <audio id="musik" src="lagu.mp3" loop></audio>
+    <p class="catatan" id="catatan">pencet tanda love untuk buka surat</p>
+    <div id="amplop">
+      <div class="depan"></div>
+      <div class="tutup"></div>
+      <button id="segel" onclick="bukaSurat()" aria-label="Buka surat">
+        <svg viewBox="0 0 24 24"><path d="M12 21C5 15.5 2 12.3 2 8.5 2 5.4 4.4 3 7.4 3c1.8 0 3.5.9 4.6 2.3C13.1 3.9 14.8 3 16.6 3 19.6 3 22 5.4 22 8.5c0 3.8-3 7-10 12.5z"/></svg>
+      </button>
+    </div>
+
+    <div id="surat">
+      <p>Selamat ulang tahun dan selamat bertambah umur, sayangg cintakuu.</p>
+      <p>Di umur kamu yang sudah menginjak kepala dua ini, semoga kamu selalu sehat, dan bahagia, lancar rezeki dan segala urusannya, serta dimudahkan meraih semua yang kamu impikan.</p>
+      <p>Makasih juga yaww sudah hadir dan bertahan sama aku sampai hari ini. Semoga kita bisa terus tumbuh bareng dan saling melengkapi satu sama lain, yaa sayangg.</p>
+      <p>Segala doa terbaik darikuu selalu menyertai langkahmu🤍🤍</p>
+      <p>I LOVE YOU ADEKK🤍🤍🤍</p>
+    </div>
+
+    <iframe id="lagu" title="Alexandra - Reality Club" src="https://www.youtube.com/embed/nxMokRj0bl8?enablejsapi=1&playsinline=1" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
 
   <script>
     const jenis = ["🌸", "🌺", "🌷", "🌼", "🌻", "💐", "🌹", "🪻", "🪷", "💮"];
-    const musik = document.getElementById("musik");
-
-    function aturMusik() {
-      if (musik.paused) {
-        musik.play();
-      } else {
-        musik.pause();
-      }
-    }
 
     function cekKunci() {
       const jawaban = document.getElementById("kunci").value;
 
       if (jawaban === "13042025") {
-        const jumlah = Math.floor((Date.now() - new Date(2025, 3, 13)) / 86400000);
-        document.getElementById("hari").textContent = "ga kerasa yaa sayang sudah " + jumlah + " hari kita susah seneng bereng 🌷🌷";
         document.getElementById("kejutan").style.display = "flex";
-        musik.play();
+        // suruh pemutar YouTube langsung main
+        document.getElementById("lagu").contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', "https://www.youtube.com");
         ledakanBunga();
         hujanBunga();
         setTimeout(function () {
@@ -80,6 +103,15 @@
       } else {
         document.getElementById("pesan").textContent = "Hayoo, masa lupa sih sama tanggal jadian kita? 🥺";
       }
+    }
+
+    function bukaSurat() {
+      document.getElementById("amplop").classList.add("terbuka");
+      setTimeout(function () {
+        document.getElementById("amplop").style.display = "none";
+        document.getElementById("catatan").style.display = "none";
+        document.getElementById("surat").style.display = "block";
+      }, 800);
     }
 
     function buatBunga(i) {
@@ -107,7 +139,6 @@
       }
     }
 
-    // Hujan bunga: paling lama 10 detik (tunda 6 + jatuh 4)
     function hujanBunga() {
       for (let i = 0; i < 350; i++) {
         const bunga = buatBunga(i);
