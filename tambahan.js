@@ -117,9 +117,142 @@ tampilkanSoal();
 
 // Kejutan terakhir
 const akhir = bagianBaru("");
-const tombolAkhir = buat("button", "Satu lagi buat kamu 🎁", akhir);
+const tombolAkhir = buat("button", "Satu lagi buat kamu 💌", akhir);
 tombolAkhir.onclick = function () {
   tombolAkhir.remove();
   buat("h2", pesanTerakhir, akhir);
   hujanBunga();
+};
+
+// ====== HALAMAN DAN ANIMASI ======
+const gayaHalaman = document.createElement("style");
+gayaHalaman.textContent = `
+  .halaman { display: none; flex-direction: column; align-items: center; width: 100%; max-width: 420px; flex-shrink: 0; animation: masuk 0.8s ease-out; }
+  .halaman.aktif { display: flex; }
+  .halaman .bagian { margin-top: 0; }
+  .halaman > button { height: auto; min-height: 50px; flex-shrink: 0; margin: 24px 0; }
+  @keyframes masuk { from { opacity: 0; transform: translateX(80px) scale(0.9); } }
+`;
+document.head.appendChild(gayaHalaman);
+
+// 1. Kelompokkan isi tiap halaman
+const lagu = document.getElementById("lagu");
+const bagianLain = Array.from(kejutan.querySelectorAll(":scope > .bagian"));
+const bagianSurat = Array.from(kejutan.children).filter(function (el) {
+  return el !== lagu && !el.classList.contains("bagian");
+});
+const isiHalaman = [bagianSurat].concat(bagianLain.map(function (b) { return [b]; }));
+
+// 2. Buat halamannya
+const halaman = isiHalaman.map(function (isi) {
+  const kotak = document.createElement("div");
+  kotak.className = "halaman";
+  isi.forEach(function (el) { kotak.appendChild(el); });
+  kejutan.insertBefore(kotak, lagu);
+  return kotak;
+});
+
+// 3. Tombol pindah halaman
+halaman.forEach(function (kotak, i) {
+  const terakhir = i === halaman.length - 1;
+  buat("button", terakhir ? "Baca dari awal 💌" : "Lanjut", kotak).onclick = function () {
+    bukaHalaman(terakhir ? 0 : i + 1);
+    taburBunga();
+  };
+});
+
+function bukaHalaman(nomorHalaman) {
+  halaman.forEach(function (kotak, i) {
+    kotak.classList.toggle("aktif", i === nomorHalaman);
+  });
+  kejutan.scrollTop = 0;
+}
+
+// 4. Bunga kecil setiap ganti halaman
+function taburBunga() {
+  for (let i = 0; i < 30; i++) {
+    const bunga = buatBunga(i);
+    bunga.style.left = Math.random() * 100 + "vw";
+    bunga.style.top = "-60px";
+    bunga.animate(
+      [{ transform: "translateY(0)" }, { transform: "translateY(" + (window.innerHeight + 120) + "px) rotate(360deg)" }],
+      { duration: 1500 + Math.random() * 1500, fill: "both" }
+    ).onfinish = function () { bunga.remove(); };
+  }
+}
+
+bukaHalaman(0);
+
+// ====== HUJAN BUNGA DI HALAMAN TERAKHIR (di belakang tulisan) ======
+const gayaHujan = document.createElement("style");
+gayaHujan.textContent = `
+  #hujanBelakang { position: fixed; inset: 0; z-index: 0; display: none; overflow: hidden; pointer-events: none; }
+  #hujanBelakang span { position: absolute; top: -60px; }
+  .halaman, #lagu { position: relative; z-index: 1; }
+  .kartu-akhir { background: rgba(255,253,248,0.92); border-radius: 16px; padding: 16px; box-sizing: border-box; }
+`;
+document.head.appendChild(gayaHujan);
+
+const hujanBelakang = buat("div", "", kejutan);
+hujanBelakang.id = "hujanBelakang";
+akhir.classList.add("kartu-akhir");
+
+for (let i = 0; i < 60; i++) {
+  const bunga = buat("span", jenis[i % jenis.length], hujanBelakang);
+  bunga.style.left = Math.random() * 100 + "%";
+  bunga.style.fontSize = 20 + Math.random() * 30 + "px";
+  bunga.animate(
+    [{ transform: "translateY(0)" }, { transform: "translateY(" + (window.innerHeight + 120) + "px) rotate(360deg)" }],
+    { duration: 4000 + Math.random() * 4000, delay: -Math.random() * 8000, iterations: Infinity }
+  );
+}
+
+// Nyalakan hujan hanya di halaman terakhir
+const bukaAsli = bukaHalaman;
+bukaHalaman = function (n) {
+  bukaAsli(n);
+  hujanBelakang.style.display = n === halaman.length - 1 ? "block" : "none";
+};
+
+// Matikan bunga yang lewat di depan tulisan pada halaman terakhir
+const taburAsli = taburBunga;
+taburBunga = function () {
+  if (!halaman[halaman.length - 1].classList.contains("aktif")) taburAsli();
+};
+tombolAkhir.onclick = function () {
+  tombolAkhir.remove();
+  buat("h2", pesanTerakhir, akhir);
+};
+
+// ====== CERITA DI BALIK WEBSITE (boleh kamu ubah) ======
+const ceritaWeb = [
+  "Awalnya aku cuma pengen kasih kejutan yang beda buat ulang tahunmu.",
+  "Masalahnya, aku belum pernah ngoding website sama sekali. Jadi aku belajar pelan-pelan, sambil tanya-tanya ke AI.",
+  "Sempat bingung bikin folder, halamannya putih terus, tombolnya juga pernah hilang. Tapi aku lanjut, soalnya ini buat kamu.",
+  "Kata sandinya tanggal jadian kita. Hujan bunganya terinspirasi dari buket warna-warni, dan lagunya Alexandra dari Reality Club.",
+  "Mungkin belum sempurna, tapi semuanya kubuat sambil mikirin kamu. 🤍"
+];
+
+const gayaCerita = document.createElement("style");
+gayaCerita.textContent = `
+  .bagian #amplopCerita { position: relative; display: block; width: 100%; max-width: 280px; height: 170px; margin: 16px auto; padding: 0; border-radius: 8px; overflow: hidden; background: #c99a6b; color: #4a2b18; box-shadow: 0 10px 24px rgba(74,43,24,0.35); }
+  #amplopCerita::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 100px; background: #b98555; clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  #amplopCerita::after { content: "B"; position: absolute; left: calc(50% - 28px); top: 70px; width: 56px; height: 56px; line-height: 56px; border-radius: 50%; background: #9e2b45; color: #ffe3c2; font-size: 1.6rem; box-shadow: inset 0 0 0 5px #b73a56; }
+  #amplopCerita span { position: absolute; left: 0; right: 0; bottom: 12px; font-size: 0.85rem; font-style: italic; }
+  .kertas { text-align: left; line-height: 1.7; padding: 18px; border-radius: 8px; border: 2px dashed #8b5a2b; color: #3b2212; background: #cfa679; animation: muncul 0.9s ease-out; }
+  .kertas p { margin: 0 0 16px; }
+`;
+document.head.appendChild(gayaCerita);
+
+tombolAkhir.onclick = function () {
+  tombolAkhir.remove();
+  buat("h2", pesanTerakhir, akhir);
+  const amplopCerita = buat("button", "", akhir);
+  amplopCerita.id = "amplopCerita";
+  buat("span", "Cerita di balik web ini, pencet yaa", amplopCerita);
+  amplopCerita.onclick = function () {
+    amplopCerita.remove();
+    const kertas = buat("div", "", akhir, "kertas");
+    ceritaWeb.forEach(function (kalimat) { buat("p", kalimat, kertas); });
+  };
 };
