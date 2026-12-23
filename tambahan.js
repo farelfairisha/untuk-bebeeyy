@@ -76,7 +76,11 @@ const momen = [
 const soal = [
   { tanya: "Kapan pertama kali kita ketemu?", pilihan: ["Indomaret Keboan", "Parkiran UNAIR", "Jalanan Ketintang"], benar: 0 },
   { tanya: "Siapa yang paling sering kangen?", pilihan: ["Kamu", "Aku", "Dua-duanya"], benar: 2 },
-  { tanya: "Apa nama panggilan yang paling sayang suka?", pilihan: ["Bebeeyy", "Sayang", "Adekk"], benar: 2 }
+  { tanya: "Apa nama panggilan yang paling kamu suka?", pilihan: ["Bebeeyy", "Sayang", "Adekk"], benar: 2 },
+  { tanya: "Kalau lagi capek atau harinya berat, paling enak ngapain?", pilihan: ["Boboo seharian", "Peluk, cerita & scroll bareng aku", "Main HP scroll tiktok"], benar: 1 },
+  { tanya: "Kalau kita lagi cari makanan, biasanya siapa yang paling lama milih menu?", pilihan: ["Aku", "Bebeeyy", "Sama-sama bingung"], benar: 2 },
+  { tanya: "Kalau kita lagi main, hal apa yang jadi moment yang ditunggu-tunggu?", pilihan: ["Nongkrong + bahas hot news", "Photobooth", "Mukbang"], benar: 1 },
+  { tanya: "Kalau nanti kita punya waktu luang seharian, paling enak ngapain?", pilihan: ["Pelukan sampe mampus", "Tiduran masing-masing", "Scroll HP seharian bareng-bareng"], benar: 0 }
 ];
 
 const pesanTerakhir = "Makasih sudah baca sampai dislide ini. Hadiah terbaikku itu kamu, dan hadiah terbaik kamu itu aku. AHAHAHAHAA. Selamat ulang tahun, sayangg cintakuu 🤍";
@@ -85,7 +89,7 @@ const ceritaWeb = [
   "Jadi awal mula web ini terbentuk itu karena janjiku sendiri dari satu tahun yang lalu, yg dimana aku bilang ke diriku sendiri kalo misal aku udah lumayan punya bekal untuk bikin website, aku juga akan bikinin website buat bebeeyy sendiri. Terus, keinginan mewujudkan janji tsb makin kuat lagi waktu bebeeyy cerita, kalo farah dibikin web sama cowoknya.",
   "Jujur, aku iri dan egoku kena banget saat itu sampee jadi ambisi. Tpi masalah utamanya, aku belum pernah ngoding website sama sekali. Jadi aku belajar sendiri pelan-pelan secara otodidak dari akhir bulan November itu diam-diam biar bebeeyy gatau kalo aku mau bikin ini, hehehehe. Fyi ini kali pertama aku bikin website sendiri, yaa meskipun sambil tanya-tanya ke AI, tpi aku faham seluruh alur dibaliknya mulai dari tampilan, tata letak dan warnanya.",
   "Cerita dikit yaa, awalnya tuh di 2 minggu pertama sempat bingung gimana cara bikin folder biar connect satu sama lain. Banyak bgt kendala waktu awal aku nyobanya, mulai dari halamannya yang putih terus dan gaada tulisannya lah, tombolnya gabisa dipencet lah, bahkan sampee pernah hilang juga. Meski susah, pusing tpi aku tetep lanjut coba, soalnya aku pengen penuhin janjiku dan buat kasih kamu hadiah yang beda dari temen-temen kamu lainnya.(hrsny sh kl mrka tw km dpt web gni psti udh keluar tuh kalimat 'when yah...' nya)",
-  "Untuk filosofi Kata sandinya aku buat tanggal jadian kita biar kita inget terus dan gaboleh lupa sama tgl ini. Hujan bunganya terinspirasi dari buket thumbelina, yang mungkin ditahun ini aku belum bisa ngasih secara fisiknya didepan kamu, but aku pengen banget kasih bunga itu buat bebeeyy secepat mungkin. lalu backsound ini juga sebenernya pengen pake lagu hannah montana, tpi aku mikir jangka panjangnya soalnya kalo aku masukin lagu itu kesini pasti nanti akan kena pelanggaran hak cipta, jadi aku searching 2-3 hari an buat backsound doang. hehehehe",
+  "Untuk filosofi Kata sandinya aku buat tanggal jadian kita biar kita inget terus dan gaboleh lupa sama tgl ini. Background polkadot itu kesukaan kamu, Hujan bunganya terinspirasi dari buket thumbelina, yang mungkin ditahun ini aku belum bisa ngasih secara fisiknya didepan kamu, but aku pengen banget kasih bunga itu buat bebeeyy secepat mungkin. lalu backsound ini juga sebenernya pengen pake lagu hannah montana, tpi aku mikir jangka panjangnya soalnya kalo aku masukin lagu itu kesini pasti nanti akan kena pelanggaran hak cipta, jadi aku searching 2-3 hari an buat backsound doang. hehehehe",
   "Mungkin hasil website ini belum sesuai dengan apa yang kamu harapkan, mulai dari animasinya, tata letaknya, pilihan warna websitenya, dan masih banyak lagi kurangnya dari website ini. tapi dari langkah awalku ini semoga kamu bisa merasa sedikit puas dan suka dengan hasil yang aku usahakan yang terbaik ini. I LOVE YOU, MWAAHHH🤍🤍🤍"
 
 ];
@@ -465,10 +469,9 @@ gayaHalaman.textContent = `
 document.head.appendChild(gayaHalaman);
 
 // 1. Kelompokkan isi tiap halaman
-const lagu = document.getElementById("lagu");
 const bagianLain = Array.from(kejutan.querySelectorAll(":scope > .bagian"));
 const bagianSurat = Array.from(kejutan.children).filter(function (el) {
-  return el !== lagu && !el.classList.contains("bagian");
+  return !el.classList.contains("bagian");
 });
 const isiHalaman = [bagianSurat].concat(bagianLain.map(function (b) { return [b]; }));
 
@@ -477,7 +480,7 @@ const halaman = isiHalaman.map(function (isi) {
   const kotak = document.createElement("div");
   kotak.className = "halaman";
   isi.forEach(function (el) { kotak.appendChild(el); });
-  kejutan.insertBefore(kotak, lagu);
+  kejutan.appendChild(kotak);
   return kotak;
 });
 
@@ -1242,9 +1245,6 @@ halaman.splice(posisi, 0, halamanToples);
 bukaHalaman(0);
 
 // =========================================================================
-// 6. Tanpa musik: sembunyikan pemutar lama dari index.html
-lagu.src = "about:blank";
-lagu.style.display = "none";
 
 // ====== BACKSOUND (file: lagu.mp3) ======
 const musikLatar = new Audio("lagu.mp3");
@@ -1326,7 +1326,7 @@ const jumlahHari = Math.round((Date.UTC(sekarangIni.getFullYear(), sekarangIni.g
 const kotakHari = document.createElement("div");
 kotakHari.className = "hari-bersama";
 buat("strong", jumlahHari + " hari", kotakHari);
-buat("span", "kita sudah bareng 🤍", kotakHari);
+buat("span", "gakerasa yaa, kita sudah sejauh ini hadapin badainya bareng-bareng 🤍", kotakHari);
 garis.parentNode.insertBefore(kotakHari, garis);
 
 // 3. Tombol kembali di tiap halaman

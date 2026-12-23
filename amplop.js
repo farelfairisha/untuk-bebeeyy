@@ -106,14 +106,35 @@
   amplop.innerHTML = '<div role="button" tabindex="0" aria-label="Buka surat">' + buatGambar(pink) + "</div>";
   document.getElementById("catatan").textContent = "pencet amplopnya untuk buka surat";
 
-  let sudahDibuka = false;
+  let sedangTerbuka = false;
+  let sudahDiketik = false;
   function buka() {
-    if (sudahDibuka) return;
-    sudahDibuka = true;
+    if (sedangTerbuka) return;
+    sedangTerbuka = true;
     amplop.querySelector("svg").classList.add("buka");
     bukaSurat();
-    setTimeout(function () { ketik(document.getElementById("surat")); }, 800);
+    // efek ketik cukup sekali, waktu pertama dibuka
+    if (!sudahDiketik) {
+      sudahDiketik = true;
+      setTimeout(function () { ketik(document.getElementById("surat")); }, 800);
+    }
   }
+
+  // Tombol tutup surat: surat disembunyikan, amplop muncul lagi
+  const tombolTutup = document.createElement("button");
+  tombolTutup.textContent = "Tutup surat 💌";
+  tombolTutup.style.cssText = "width:auto;padding:0 24px;margin-bottom:8px";
+  document.getElementById("surat").appendChild(tombolTutup);
+  tombolTutup.addEventListener("click", function () {
+    setTimeout(function () {
+      document.getElementById("surat").style.display = "none";
+      amplop.classList.remove("terbuka");
+      amplop.querySelector("svg").classList.remove("buka");
+      amplop.style.display = "";
+      document.getElementById("catatan").style.display = "";
+      sedangTerbuka = false;
+    }, 0);
+  });
   amplop.firstChild.onclick = buka;
   amplop.firstChild.onkeydown = function (e) {
     if (e.key === "Enter" || e.key === " ") { e.preventDefault(); buka(); }
@@ -127,13 +148,32 @@
     const bukaCerita = cerita.onclick;
     cerita.classList.add("jeli");
     cerita.insertAdjacentHTML("afterbegin", buatGambar(cokelat, usang));
-    cerita.onclick = function () {
+    let kertas = null;
+    function bukaAmplopCerita() {
       cerita.onclick = null;
       cerita.querySelector("svg").classList.add("buka");
       setTimeout(function () {
+        if (kertas) {
+          // sudah pernah dibuka: tampilkan lagi tanpa efek ketik
+          cerita.remove();
+          kertas.style.display = "";
+          return;
+        }
         bukaCerita();
-        ketik(akhir.querySelector(".kertas"));
+        kertas = akhir.querySelector(".kertas");
+        ketik(kertas);
+        const tutup = document.createElement("button");
+        tutup.textContent = "Tutup surat 💌";
+        tutup.style.cssText = "width:auto;padding:0 24px;margin-top:8px";
+        kertas.appendChild(tutup);
+        tutup.addEventListener("click", function () {
+          kertas.style.display = "none";
+          cerita.querySelector("svg").classList.remove("buka");
+          akhir.appendChild(cerita);
+          cerita.onclick = bukaAmplopCerita;
+        });
       }, 750);
-    };
+    }
+    cerita.onclick = bukaAmplopCerita;
   };
 })();

@@ -42,9 +42,6 @@
     #surat { display: none; max-width: 380px; margin: 20px 0; padding: 16px 24px; background: #fff8fc; border-radius: 12px; box-shadow: 0 10px 24px rgba(122,59,82,0.2); line-height: 1.7; animation: muncul 0.9s ease-out; }
     @keyframes muncul { from { opacity: 0; transform: translateY(50px) scale(0.8); } }
 
-    /* Pemutar lagu */
-    #lagu { width: 280px; height: 200px; flex-shrink: 0; border: none; border-radius: 16px; }
-
     /* Bunga */
     .bunga { position: fixed; left: 50%; top: 50%; z-index: 2; pointer-events: none; }
   </style>
@@ -83,7 +80,6 @@
       <p>Setinggi apapun kamu membentangkan sayap nanti, dimataku kamu tetaplah seorang anak kecil yang selalu merengek minta tolong saat ketakutan akan terjadinya sesuatu hal didepan sana. I LOVE YOU ADEKK🤍🤍🤍</p>
     </div>
 
-    <iframe id="lagu" title="Alexandra - Reality Club" src="https://www.youtube.com/embed/nxMokRj0bl8?enablejsapi=1&playsinline=1" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   </div>
 
   <script>
@@ -94,8 +90,6 @@
 
       if (jawaban === "13042025") {
         document.getElementById("kejutan").style.display = "flex";
-        // suruh pemutar YouTube langsung main
-        document.getElementById("lagu").contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', "https://www.youtube.com");
         ledakanBunga();
         hujanBunga();
         setTimeout(function () {
@@ -157,5 +151,6 @@
   </script>
   <script src="tambahan.js"></script>
   <script src="amplop.js"></script>
+  <script src="penutup.js"></script>
 </body>
 </html>
