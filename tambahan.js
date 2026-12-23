@@ -54,7 +54,7 @@ const ceritaWeb = [
   "Awalnya aku cuma pengen kasih kejutan yang beda buat ulang tahunmu.",
   "Masalahnya, aku belum pernah ngoding website sama sekali. Jadi aku belajar pelan-pelan, sambil tanya-tanya ke AI.",
   "Sempat bingung bikin folder, halamannya putih terus, tombolnya juga pernah hilang. Tapi aku lanjut, soalnya ini buat kamu.",
-  "Kata sandinya tanggal jadian kita. Hujan bunganya terinspirasi dari buket warna-warni, dan lagunya Hannah Montana dari Rex Orange County.",
+  "Kata sandinya tanggal jadian kita. Hujan bunganya terinspirasi dari buket warna-warni.",
   "Mungkin belum sempurna, tapi semuanya kubuat sambil mikirin kamu. 🤍"
 ];
 
@@ -68,8 +68,8 @@ const catatanKecil = [
 ];
 
 // Pengaturan musik MP3 lokal
-const judulLagu = "Hannah Montana";
-const artisLagu = "rex orange county";
+const judulLagu = "Lagu untukmu";
+const artisLagu = "buat Bebeeyy";
 const daftarFileLagu = [
   "Hannah_Montana-320.mp3",
   "lagu.mp3",
@@ -1128,217 +1128,24 @@ halaman.splice(posisi, 0, halamanToples);
 bukaHalaman(0);
 
 // =========================================================================
-// 6. PEMUTAR MUSIK LATAR MP3 (Pil Sage + Pink di pojok kiri bawah)
-// =========================================================================
-if (lagu) {
-  lagu.src = "about:blank";
-  lagu.style.display = "none";
-}
+// 6. Tanpa musik: sembunyikan pemutar lama dari index.html
+lagu.src = "about:blank";
+lagu.style.display = "none";
 
-const gayaMusik = document.createElement("style");
-gayaMusik.textContent = `
-  #pemutar-musik {
-    position: fixed;
-    left: 16px;
-    bottom: 16px;
-    z-index: 40;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    max-width: calc(100vw - 32px);
-    padding: 7px 8px 7px 10px;
-    border-radius: 999px;
-    background: #48604f;
-    border: 1.5px solid #698571;
-    box-shadow: 0 10px 24px rgba(45, 62, 50, 0.28);
-    color: #fffdf9;
-    font-family: Georgia, serif;
-    box-sizing: border-box;
-  }
-  #pm-piringan {
-    position: relative;
-    width: 34px;
-    height: 34px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: repeating-radial-gradient(circle, #2a392e 0 2px, #3b4f41 2px 4px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  #pm-piringan::after {
-    content: "";
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #f4bfd0;
-    border: 2px solid #fffdf9;
-  }
-  #pemutar-musik.memutar #pm-piringan {
-    animation: pmPutar 4.2s linear infinite;
-  }
-  @keyframes pmPutar { to { transform: rotate(360deg); } }
+// ====== BACKSOUND (file: lagu.mp3) ======
+const musikLatar = new Audio("lagu.mp3");
+musikLatar.loop = true;
 
-  #pm-info {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    min-width: 0;
-    line-height: 1.15;
-    text-align: left;
-  }
-  #pm-judul {
-    font-size: 0.84rem;
-    font-weight: bold;
-    color: #fffdf9;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 140px;
-  }
-  #pm-artis {
-    font-family: "Courier New", Courier, monospace;
-    font-size: 0.7rem;
-    color: #d6e4da;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 140px;
-  }
-
-  #pm-eq {
-    display: flex;
-    align-items: flex-end;
-    gap: 2.5px;
-    height: 16px;
-    padding: 0 2px;
-    flex-shrink: 0;
-  }
-  #pm-eq span {
-    width: 3px;
-    height: 4px;
-    border-radius: 99px;
-    background: #f4bfd0;
-  }
-  #pemutar-musik.memutar #pm-eq span:nth-child(1) { animation: pmEq 0.75s ease-in-out infinite; }
-  #pemutar-musik.memutar #pm-eq span:nth-child(2) { animation: pmEq 0.55s ease-in-out infinite 0.15s; }
-  #pemutar-musik.memutar #pm-eq span:nth-child(3) { animation: pmEq 0.85s ease-in-out infinite 0.3s; }
-  #pemutar-musik.memutar #pm-eq span:nth-child(4) { animation: pmEq 0.65s ease-in-out infinite 0.1s; }
-  @keyframes pmEq {
-    0%, 100% { height: 4px; }
-    50% { height: 15px; }
-  }
-
-  #pemutar-musik #pm-tombol {
-    width: 38px;
-    height: 38px;
-    min-height: 0;
-    padding: 0;
-    margin: 0;
-    border-radius: 50%;
-    border: none;
-    background: #f4bfd0;
-    color: #3d5243;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    cursor: pointer;
-    box-shadow: 0 4px 10px rgba(34, 48, 38, 0.22);
-  }
-  #pemutar-musik #pm-tombol:hover { background: #eeabc1; }
-  #pemutar-musik #pm-tombol svg { width: 16px; height: 16px; fill: currentColor; }
-`;
-document.head.appendChild(gayaMusik);
-
-const pmBox = document.createElement("div");
-pmBox.id = "pemutar-musik";
-pmBox.innerHTML =
-  '<div id="pm-piringan"></div>' +
-  '<div id="pm-info">' +
-    '<span id="pm-judul"></span>' +
-    '<span id="pm-artis"></span>' +
-  '</div>' +
-  '<div id="pm-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></div>' +
-  '<button id="pm-tombol" type="button" aria-label="Putar atau jeda lagu"></button>';
-document.body.appendChild(pmBox);
-
-const pmJudul = document.getElementById("pm-judul");
-const pmArtis = document.getElementById("pm-artis");
-const pmTombol = document.getElementById("pm-tombol");
-pmJudul.textContent = judulLagu;
-pmArtis.textContent = artisLagu;
-
-const ikonPlay = '<svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg>';
-const ikonPause = '<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg>';
-
-const audioMusik = new Audio();
-audioMusik.loop = true;
-audioMusik.preload = "auto";
-let indeksFile = 0;
-let laguHabis = false;
-audioMusik.src = daftarFileLagu[indeksFile];
-
-function perbaruiTampilanMusik() {
-  const jalan = !audioMusik.paused && !audioMusik.ended;
-  pmBox.classList.toggle("memutar", jalan);
-  pmTombol.innerHTML = jalan ? ikonPause : ikonPlay;
-}
-
-audioMusik.addEventListener("playing", function () {
-  laguHabis = false;
-  pmArtis.textContent = artisLagu;
-  perbaruiTampilanMusik();
-});
-audioMusik.addEventListener("pause", perbaruiTampilanMusik);
-audioMusik.addEventListener("canplay", function () {
-  laguHabis = false;
-  pmArtis.textContent = artisLagu;
-});
-audioMusik.addEventListener("error", function () {
-  if (indeksFile < daftarFileLagu.length - 1) {
-    indeksFile++;
-    audioMusik.src = daftarFileLagu[indeksFile];
-    audioMusik.load();
-  } else {
-    laguHabis = true;
-    pmArtis.textContent = "file mp3 tidak ada";
-    perbaruiTampilanMusik();
-  }
-});
-
-function mulaiMusikLokal() {
-  if (laguHabis) {
-    indeksFile = 0;
-    laguHabis = false;
-    audioMusik.src = daftarFileLagu[0];
-    audioMusik.load();
-  }
-  const janji = audioMusik.play();
-  if (janji && typeof janji.catch === "function") {
-    janji.catch(function () {
-      pmArtis.textContent = "ketuk untuk putar";
-      perbaruiTampilanMusik();
-    });
-  }
-}
-
-pmTombol.onclick = function () {
-  if (audioMusik.paused) {
-    mulaiMusikLokal();
-  } else {
-    audioMusik.pause();
-  }
+const tombolMusik = buat("button", "🎵", kejutan);
+tombolMusik.style.cssText = "position:fixed;left:16px;bottom:16px;width:50px;height:50px;z-index:40";
+tombolMusik.setAttribute("aria-label", "Putar atau hentikan musik");
+tombolMusik.onclick = function () {
+  if (musikLatar.paused) musikLatar.play();
+  else musikLatar.pause();
 };
 
-perbaruiTampilanMusik();
-
-// Sambungkan tombol Buka Kejutan (cekKunci) agar musik langsung menyala saat password benar
-const cekKunciAsli = window.cekKunci;
+const cekKunciLama = window.cekKunci;
 window.cekKunci = function () {
-  if (typeof cekKunciAsli === "function") cekKunciAsli();
-  const layarKejutan = document.getElementById("kejutan");
-  if (layarKejutan && layarKejutan.style.display === "flex") {
-    mulaiMusikLokal();
-  }
+  cekKunciLama();
+  if (kejutan.style.display === "flex") musikLatar.play();
 };
