@@ -8,7 +8,8 @@
     #penutup .lilin { margin-top: 40px; }
     #penutup .lilin span { cursor: pointer; }
     #penutup .lilin span::after { content: ""; position: absolute; inset: -34px -11px 0; }
-    #penutup .lilin span.padam::before { display: none; }
+    #penutup .lilin span::before { transition: opacity 0.6s ease; }
+    #penutup .lilin span.padam::before { animation: none; opacity: 0; }
     #penutup p { max-width: 320px; line-height: 1.7; }
     #penutup { background: radial-gradient(#ffb6c1 4px, transparent 5px) 0 0 / 36px 36px, #f4e7e1; }
     #penutup > :not(.hiasan) { position: relative; z-index: 1; }
@@ -66,11 +67,34 @@
         if (batang.classList.contains("padam")) return;
         batang.classList.add("padam");
         sisa--;
-        if (sisa === 0) setTimeout(selesai, 600);
+        if (sisa === 0) setTimeout(transisi, 900);
       };
     }
     ["atas", "tengah", "bawah"].forEach(function (k) { buat("div", "", layar, "tingkat " + k); });
     buat("div", "", layar, "piring");
+
+    // tampilan lama memudar dulu, lalu isi baru muncul satu per satu
+    function transisi() {
+      const lama = Array.from(layar.children).filter(function (el) { return el !== hiasan; });
+      lama.forEach(function (el) {
+        el.animate(
+          [{ opacity: 1, transform: "translateY(0)" }, { opacity: 0, transform: "translateY(-18px)" }],
+          { duration: 600, easing: "ease-in", fill: "forwards" }
+        );
+      });
+      setTimeout(function () {
+        lama.forEach(function (el) { el.getAnimations().forEach(function (a) { if (a.effect.getTiming().fill === "forwards") a.cancel(); }); });
+        selesai();
+        layar.scrollTop = 0;
+        Array.from(layar.children).filter(function (el) { return el !== hiasan; }).forEach(function (el, i) {
+          el.animate(
+            [{ opacity: 0, transform: "translateY(28px)" }, { opacity: 1, transform: "translateY(0)" }],
+            { duration: 900, delay: i * 160, easing: "cubic-bezier(.2,.7,.2,1)", fill: "backwards" }
+          );
+        });
+        setTimeout(ledakanBunga, 900);
+      }, 620);
+    }
 
     function selesai() {
       petunjuk.className = "harapan";
@@ -82,7 +106,7 @@
         const lama = 5000 + Math.random() * 4000;
         balon.animate(
           [{ transform: "translate(0, 0)" }, { transform: "translate(" + (Math.random() * 60 - 30) + "px, " + -(window.innerHeight + 140) + "px)" }],
-          { duration: lama, delay: Math.random() * 4000, iterations: Infinity }
+          { duration: lama, delay: 600 + Math.random() * 4000, iterations: Infinity }
         );
       }
       petunjuk.textContent = "Semoga semua doa yang bebeyy panjatkan bisa segera terkabul yaa sayangg. aminnn..... Jikalau salah satunya tentang kita, aku bakal bantu wujudin. Happy birthday, Bebeeyy 🤍🤍";
@@ -101,8 +125,6 @@
       });
       buat("p", "Voucher ini buat photobooth ulang tahun Bebeeyy, dipakai pas kita bisa jalan bareng. Screenshot dulu yaa! 🤍", layar);
       buat("button", "Tutup 💌", layar).onclick = function () { layar.style.display = "none"; };
-      ledakanBunga();
-      kupon.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   }
 

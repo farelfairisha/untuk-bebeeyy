@@ -411,7 +411,7 @@ momen.filter(function (m) { return m.tanggal !== "Ganti tanggal"; }).forEach(fun
 });
 
 // Kuis
-const kuis = buat("div", "", bagianBaru("Kuis cinta 💘"));
+const kuis = buat("div", "", bagianBaru("Quizz Singkat"));
 let nomor = 0;
 let skor = 0;
 
@@ -1392,3 +1392,126 @@ const silang = buat("button", "×", mnModalKartu, "mn-silang");
 silang.onclick = tutupModalMiniNotes;
 mnTutupBtn.textContent = "Shake again!";
 mnTutupBtn.onclick = function () { tutupModalMiniNotes(); mnShakeBtn.click(); };
+// ====== KUIS WAJIB BENAR SEMUA SEBELUM LANJUT ======
+const halamanKuis = kuis.closest(".halaman");
+const tombolLanjutKuis = halamanKuis.querySelector(":scope > button:not(.kembali)");
+tombolLanjutKuis.style.display = "none";
+// beri jarak supaya tombol Kembali tidak tertimpa kartu kuis
+halamanKuis.querySelector(":scope > .kembali").style.margin = "28px 0 20px";
+
+const gayaNilai = document.createElement("style");
+gayaNilai.textContent = `
+  #nilaiKuis { position: fixed; inset: 0; z-index: 88; display: none; align-items: center; justify-content: center; }
+  #nilaiKuis div { width: 240px; padding: 26px 16px; border-radius: 26px; border: 5px solid #fffdf9; color: #fff; text-align: center; font-size: 1.15rem; box-shadow: 0 14px 30px rgba(0,0,0,0.3); animation: nilaiMuncul 0.35s cubic-bezier(.3,1.8,.5,1); }
+  #nilaiKuis b { display: block; font-size: 2.2rem; }
+  #nilaiKuis i { display: block; font-style: normal; font-size: 4rem; }
+  #nilaiKuis.benar { background: rgba(70,140,80,0.35); }
+  #nilaiKuis.benar div { background: #4f8a57; }
+  #nilaiKuis.salah { background: rgba(170,30,50,0.4); }
+  #nilaiKuis.salah div { background: #b3263f; animation: nilaiGoyang 0.5s; }
+  @keyframes nilaiMuncul { from { transform: scale(0.4); opacity: 0; } }
+  @keyframes nilaiGoyang { 20%, 60% { transform: translateX(-18px); } 40%, 80% { transform: translateX(18px); } }
+`;
+document.head.appendChild(gayaNilai);
+const nilaiKuis = buat("div", "", document.body);
+nilaiKuis.id = "nilaiKuis";
+
+function tampilkanNilai(betul, lanjutkan) {
+  nilaiKuis.textContent = "";
+  nilaiKuis.className = betul ? "benar" : "salah";
+  const kartu = buat("div", "", nilaiKuis);
+  buat("i", betul ? "🥰" : "🥺", kartu);
+  buat("b", betul ? "✅ BENAR!" : "❌ SALAH WOIKK!", kartu);
+  buat("span", betul ? "YEAAYY BENARR" : "Coba pilih yang lain yaa", kartu);
+  nilaiKuis.style.display = "flex";
+  setTimeout(function () {
+    nilaiKuis.style.display = "none";
+    lanjutkan();
+  }, 1300);
+}
+
+// urutan letak jawaban, diacak setiap kali salah
+let urutanJawaban = null;
+function acakUrutan(lama) {
+  const baru = lama.slice();
+  do {
+    for (let i = baru.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const simpan = baru[i];
+      baru[i] = baru[j];
+      baru[j] = simpan;
+    }
+  } while (baru.join() === lama.join()); // pastikan letaknya benar-benar berubah
+  return baru;
+}
+
+tampilkanSoal = function () {
+  kuis.textContent = "";
+  if (nomor === soal.length) {
+    tombolLanjutKuis.style.display = "";
+    buat("p", "Yeayy, bener semuaa! 🥰 Sekarang boleh lanjut.", kuis);
+    buat("button", "Ulangi kuis", kuis).onclick = function () { nomor = 0; urutanJawaban = null; tampilkanSoal(); };
+    return;
+  }
+  if (!urutanJawaban) urutanJawaban = soal[nomor].pilihan.map(function (_, i) { return i; });
+  buat("small", "Soal " + (nomor + 1) + " dari " + soal.length, kuis);
+  buat("p", soal[nomor].tanya, kuis);
+  urutanJawaban.forEach(function (i) {
+    buat("button", soal[nomor].pilihan[i], kuis).onclick = function () {
+      const betul = i === soal[nomor].benar;
+      tampilkanNilai(betul, function () {
+        if (betul) { nomor++; urutanJawaban = null; }
+        else urutanJawaban = acakUrutan(urutanJawaban);
+        tampilkanSoal();
+      });
+    };
+  });
+};
+
+// layar pembuka kuis
+nomor = 0;
+kuis.textContent = "";
+buat("p", "okeii, sebelum lanjut ke slide selanjutnya bebeeyy selesaiin quizz ini duluu yaww, kalo udah bener semua baru bisa lanjut ke slide selanjutnya", kuis);
+buat("button", "Lets Gooooooooooo", kuis).onclick = function () { tampilkanSoal(); };
+
+// ====== KERTAS MINI NOTES: BERMOTIF + LELEHAN JATUH DARI ATAS (di luar kertas) ======
+function gambarLeleh(lebar, tinggi, isi) {
+  const svg = "<svg xmlns='http://www.w3.org/2000/svg' width='" + lebar + "' height='" + tinggi + "'><g fill='#ff9fb8'>" + isi + "</g></svg>";
+  return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+}
+// krim bagian atas
+const lelehAtas = gambarLeleh(96, 40, "<path d='M0 0H96V24C90 24 90 38 83 38S76 24 66 24S56 33 48 33S40 23 30 23S22 39 15 39S8 24 0 24Z'/>");
+// aliran di sisi kiri dan kanan, panjangnya beda supaya alami
+const lelehKiri = gambarLeleh(18, 230, "<path d='M0 0H18V12C12 20 13 40 13 70V150C18 160 17 176 9 176S0 162 5 150V70C5 45 0 40 0 20Z'/><circle cx='9' cy='200' r='6'/>");
+const lelehKanan = gambarLeleh(18, 170, "<path d='M18 0H0V12C6 20 5 36 5 55V100C0 110 1 126 9 126S18 112 13 100V55C13 40 18 36 18 20Z'/><circle cx='9' cy='150' r='5'/>");
+const gayaKertasNotes = document.createElement("style");
+gayaKertasNotes.textContent = `
+  .halaman .bagian.mn-bagian {
+    margin-top: 68px;
+    padding: 30px 18px 24px;
+    border: 3px solid #ff9fb8;
+    background:
+      repeating-linear-gradient(90deg, rgba(160,179,145,0.22) 0 16px, transparent 16px 32px),
+      repeating-linear-gradient(rgba(255,182,193,0.28) 0 16px, transparent 16px 32px),
+      #fff8f2;
+  }
+  .halaman .bagian.mn-bagian::after {
+    content: "";
+    position: absolute;
+    top: -30px;
+    bottom: 0;
+    left: -17px;
+    right: -17px;
+    pointer-events: none;
+    background:
+      ${lelehAtas} 17px 0 / 96px 40px repeat-x,
+      ${lelehKiri} left 8px / 18px 230px no-repeat,
+      ${lelehKanan} right 8px / 18px 170px no-repeat;
+    border-radius: 34px 34px 0 0;
+    /* potong bagian tengah supaya krim tidak menodai isi kertas */
+    clip-path: polygon(0 0, 100% 0, 100% 100%, calc(100% - 18px) 100%, calc(100% - 18px) 40px, 18px 40px, 18px 100%, 0 100%);
+  }
+  .halaman .bagian.mn-bagian::before { top: -66px; }
+  .mn-bagian .mn-judul, .mn-bagian .mn-subjudul { padding: 4px 12px; border-radius: 14px; background: rgba(255,253,249,0.93); }
+`;
+document.head.appendChild(gayaKertasNotes);
